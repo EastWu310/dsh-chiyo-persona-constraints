@@ -83,6 +83,7 @@ npm 包名：`dsh-chiyo-persona-constraints`
 ### 2026-12-22 — GitHub 公开发布准备（未发版）
 
 - 新增 GitHub 仓库 `https://github.com/EastWu310/dsh-chiyo-persona-constraints`（public，空仓库起步）。
+- 初始化本地 git 仓库并推送到 `origin/main`：初始提交 `88018ce`（公开目录 12 个文件，未包含 `.tools/`、`dist/`、`SESSION.md`）。
 - README 新增「从 GitHub 安装」：DSH 添加插件填仓库地址，或 `dsh plugin --profile <profile> add github:EastWu310/dsh-chiyo-persona-constraints`。
 - 裁剪 `docs/personas.png`：去掉侧栏私人会话列表、账号名与右下角挂件，只保留插件面板主体。
 - `.gitignore` 新增 `SESSION.md`；README 移除本地 `SESSION.md` 引用，避免公开仓库出现死链或本机路径。
