@@ -29,7 +29,7 @@ https://github.com/EastWu310/dsh-chiyo-persona-constraints
 dsh plugin --profile <profile> add github:EastWu310/dsh-chiyo-persona-constraints
 ```
 
-也可以下载 GitHub Release 里的 tarball，解压后在「添加插件」里填解压后的本地目录绝对路径。仓库是公开的，不需要 npm 账号。
+也可以下载 [GitHub Release v0.2.0](https://github.com/EastWu310/dsh-chiyo-persona-constraints/releases/tag/v0.2.0) 里的 `dsh-chiyo-persona-constraints-0.2.0.tgz`，解压后在「添加插件」里填解压后的本地目录绝对路径。仓库是公开的，不需要 npm 账号。
 
 ### 从 npm 安装
 

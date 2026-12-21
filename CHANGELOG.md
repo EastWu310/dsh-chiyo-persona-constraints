@@ -89,3 +89,10 @@ npm 包名：`dsh-chiyo-persona-constraints`
 - `.gitignore` 新增 `SESSION.md`；README 移除本地 `SESSION.md` 引用，避免公开仓库出现死链或本机路径。
 - 重新打包 `0.2.0` tarball，使其与更新后的 README / docs / CHANGELOG 一致。
 - 不涉及插件运行时代码，版本保持 `0.2.0`；npm 发布仍未执行。
+
+### 2026-12-22 — GitHub Release v0.2.0（公开发布）
+
+- 发布 GitHub Release：`https://github.com/EastWu310/dsh-chiyo-persona-constraints/releases/tag/v0.2.0`，标签 `v0.2.0`。
+- 上传附件 `dsh-chiyo-persona-constraints-0.2.0.tgz`（含 README / docs / CHANGELOG / LICENSE / lib / cordis.patch.yml；不含 `.tools/`、`.git/`、`SESSION.md`，`test/` 保留在源码仓库）。
+- README 的 GitHub 安装说明补上 Release 链接；插件可通过 GitHub 仓库地址或 Release 附件安装，不需要 npm 账号。
+- 无运行时代码变更，版本仍为 `0.2.0`；npm 发布仍未执行。
