@@ -108,3 +108,8 @@ npm 包名：`dsh-chiyo-persona-constraints`
 - GitHub Release v0.2.0 的说明在中文原文下方追加完整英文翻译（Installation / What's in this release / File verification），中文原文保留。
 - GitHub 仓库 About 简介改为中英双语：`【Chiyo】人格与约束 / Persona & Constraints — DSH sidebar plugin for managing assistant personas and global constraints (40 line icons, prompt injection).`
 - Release 标题、tag、附件均未改动；无运行时代码变更，版本仍为 `0.2.0`。
+
+### 2026-12-22 — GitHub topic
+
+- GitHub 仓库添加 topic `dsh-plugin`（当前 topics：`dsh-plugin`），可经 https://github.com/topics/dsh-plugin 发现。
+- 无代码、版本号或 Release 附件变更；版本仍为 `0.2.0`。
