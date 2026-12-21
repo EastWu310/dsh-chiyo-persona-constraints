@@ -1,0 +1,90 @@
+# 版本更新日志
+
+项目：【Chiyo】人格与约束
+npm 包名：`dsh-chiyo-persona-constraints`
+当前版本：`0.2.0`
+
+> 规则：功能或行为变化才提升版本号；纯文档、目录、测试整理记入「维护记录」，不虚增版本。每次改动后都在本文件补记。
+
+---
+
+## 0.2.0 — 2026-11-09
+
+### 新增
+
+- **约束模块**：页面下方新增独立约束文本框，支持自动保存（停止输入约 0.65 秒）、失焦立即保存、清空；上限 8000 字。
+- **约束提示词段**：`plugin:persona-manager:constraints`，order `10250`，位于系统提示词最末尾；带“必须遵守、高于人格与文风”的强制措辞；`interpolate: false`。
+- **约束与人格分离**：约束不依赖当前人格，默认人格下也会注入。
+- **40 个线性图标 + 8 种颜色**：替换原来的 emoji 头像；`mono` 颜色跟随明暗主题。
+- **数据版本 2**：`constraints` 字段；人格字段由 `emoji` 改为 `icon` + `color`。
+- **旧状态迁移**：读取 version 1 的 `emoji` 时自动落到默认图标 `compass` / `mono`，不丢人格。
+- **发布准备**：`LICENSE`、`docs/` 截图、npm `files`、`publishConfig`、0.2.0 tarball。
+
+### 变更
+
+- 标签页由「人格」改为「人格与约束」。
+- 页面标题带品牌：`【Chiyo】人格与约束`；侧边栏保持短标签「人格与约束」。
+- 包名由 `dsh-persona-manager` 改为 `dsh-chiyo-persona-constraints`；客户端模块 id、locale 命名空间、bundle patch 同步改名。
+- 状态目录仍保留 `$DSH_HOME/persona-manager/`，升级不丢人格与约束。
+- 默认人格固定 `id: "default"`，服务端拒绝编辑与删除。
+
+### 验证
+
+- 7 项离线自检：默认人格保护、旧 emoji 迁移、图标/颜色规范化、人格段与约束段拼装、创建/选择/编辑/删除/约束落盘、数量与长度上限、浏览器半体注册。
+- DSH 0.2.2-rc.1 实机：侧边栏标签、人格创建/切换/删除、约束写入后出现在系统提示词末尾、清空后消失。
+- 40 个图标逐个渲染检查。
+
+### 发布状态
+
+- npm 名 `dsh-chiyo-persona-constraints` 在 2026-11-09 与 2026-12-13 查询时均未被占用；正式发布前仍需再复核一次。
+- 尚未执行 `npm publish`（本机未登录 npm）。
+- 备用安装包：`dist/dsh-chiyo-persona-constraints-0.2.0.tgz`。
+
+---
+
+## 0.1.0 — 2026-11-05
+
+### 新增
+
+- DSH 侧边栏「人格」面板：新建、编辑、删除、切换人格。
+- 默认人格不可删除；状态持久化到 `$DSH_HOME/persona-manager/state.json`。
+- 人格提示词段：`plugin:persona-manager`，order `1`，`interpolate: false`。
+- 本机 API：`GET /dsh-persona/api/state`、`POST /dsh-persona/api/command`。
+- 初始离线自检与浏览器半体模块契约测试。
+
+### 已知边界
+
+- 人格是全局设置，不是按会话设置。
+- 只追加系统提示词，不改工具集。
+
+---
+
+## 维护记录
+
+### 2026-12-13 — 文件目录与版本日志整理（未发版）
+
+- 新增本文件 `CHANGELOG.md`，补齐 0.1.0、0.2.0 的版本记录。
+- 新增 `SESSION.md`，记录本会话目录、文件归属、测试隔离与发布产物。
+- 新增 `.gitignore`，排除 `dist/`、`node_modules/`、测试临时目录与日志。
+- 自检脚本改为**成功后删除系统临时目录**；失败时保留现场并打印路径，便于排查。
+- 目录审计：本会话文件全部在 `dsh-persona-manager/` 内；工作区根目录无本会话遗留临时文件。
+- 重新打包 0.2.0 tarball，使 `dist/` 与当前 `README` / `CHANGELOG` / `LICENSE` 一致。
+- 无运行时行为变更，不提升版本号；当前仍为 `0.2.0`。
+
+### 2026-12-21 — 本机 npm 工具迁移（未发版）
+
+- 将临时安装的 npm 12.2.3 从 `%TEMP%\chiyo-npm-cli` 迁移到固定目录 `.tools\npm-cli`；旧临时目录已不存在。
+- 迁移后 pnpm 的 junction 仍指向旧临时路径，导致 `npm-cli.js` 找不到；已在新目录执行 `pnpm install --offline --frozen-lockfile` 重建链接与 `.bin` 垫片。
+- 新增 `.tools\npm.cmd` 包装脚本（调用 DSH 自带 node），`SESSION.md` 补充用法；`.gitignore` 增加 `.tools/`。
+- `package.json` 的 `files` 为白名单且不含 `.tools`，npm 包与 tarball 不包含该本机工具。
+- 迁移后测试：`npm.cmd --version` → `12.2.3`；`config get registry` → `https://registry.npmjs.org/`；`ping` → PONG；`whoami` → `ENEEDAUTH`（仍未登录）。
+- 无插件运行时变更，版本保持 `0.2.0`。
+
+### 2026-12-22 — GitHub 公开发布准备（未发版）
+
+- 新增 GitHub 仓库 `https://github.com/EastWu310/dsh-chiyo-persona-constraints`（public，空仓库起步）。
+- README 新增「从 GitHub 安装」：DSH 添加插件填仓库地址，或 `dsh plugin --profile <profile> add github:EastWu310/dsh-chiyo-persona-constraints`。
+- 裁剪 `docs/personas.png`：去掉侧栏私人会话列表、账号名与右下角挂件，只保留插件面板主体。
+- `.gitignore` 新增 `SESSION.md`；README 移除本地 `SESSION.md` 引用，避免公开仓库出现死链或本机路径。
+- 重新打包 `0.2.0` tarball，使其与更新后的 README / docs / CHANGELOG 一致。
+- 不涉及插件运行时代码，版本保持 `0.2.0`；npm 发布仍未执行。

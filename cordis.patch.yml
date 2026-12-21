@@ -1,0 +1,14 @@
+# ============================================================================
+# dsh-chiyo-persona-constraints —— 【Chiyo】人格与约束插件
+# ============================================================================
+# 把人格与约束插件的宿主半体插入 profile 配置树。浏览器半体由 package.json 的
+# `dsh.client` 声明，由客户端模块装配器负责装载。
+#
+# 安装（桌面版必须走应用的 plugin_manager，不能用 dsh plugin --profile desktop）：
+#   plugin_manager(action: "install_bundle", target: "dsh-chiyo-persona-constraints")
+# 本地开发也可以传本目录的绝对路径。
+# ============================================================================
+
+- insert:
+    - id: dsh-chiyo-persona-constraints
+      name: dsh-chiyo-persona-constraints
