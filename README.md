@@ -1,4 +1,4 @@
-# 【Chiyo】人格与约束
+# 【Chiyo】人格与约束 — DSH 桌面端插件
 
 【Chiyo】人格与约束（npm：`dsh-chiyo-persona-constraints`）在 DSH 桌面端侧边栏新增 **人格与约束** 标签：管理助手人格，并写下一段对所有后续发言强制生效的硬性约束。默认人格来自 DSH 本身，不可删除。
 
@@ -222,7 +222,7 @@ MIT © 2026 dsh-chiyo-persona-constraints contributors。
 
 ---
 
-# 【Chiyo】Persona & Constraints
+# 【Chiyo】Persona & Constraints — DSH Desktop Plugin
 
 > English version — the complete Chinese README is above. The screenshots show the Chinese interface; UI labels are translated in parentheses where helpful.
 

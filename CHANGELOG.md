@@ -113,3 +113,9 @@ npm 包名：`dsh-chiyo-persona-constraints`
 
 - GitHub 仓库添加 topic `dsh-plugin`（当前 topics：`dsh-plugin`），可经 https://github.com/topics/dsh-plugin 发现。
 - 无代码、版本号或 Release 附件变更；版本仍为 `0.2.0`。
+
+### 2026-12-22 — README 标题明确 DSH 桌面端插件
+
+- 中文 H1 由 `# 【Chiyo】人格与约束` 改为 `# 【Chiyo】人格与约束 — DSH 桌面端插件`，让读者从标题即可看出这是 DSH 桌面端插件。
+- 英文 H1 同步改为 `# 【Chiyo】Persona & Constraints — DSH Desktop Plugin`。
+- 仅文档改动，无运行时代码、版本号或 Release 附件变更；版本仍为 `0.2.0`。
