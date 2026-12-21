@@ -219,3 +219,229 @@ npm publish --access public
 ## 许可
 
 MIT © 2026 dsh-chiyo-persona-constraints contributors。
+
+---
+
+# 【Chiyo】Persona & Constraints
+
+> English version — the complete Chinese README is above. The screenshots show the Chinese interface; UI labels are translated in parentheses where helpful.
+
+【Chiyo】Persona & Constraints (npm: `dsh-chiyo-persona-constraints`) adds a **Persona & Constraints**（人格与约束）tab to the DSH desktop sidebar. It lets you manage assistant personas and define a block of hard constraints that applies to all subsequent messages. The default persona comes from DSH itself and cannot be deleted.
+
+The sidebar label stays "Persona & Constraints"; the page title and package name carry the Chiyo brand while keeping the narrow sidebar uncluttered.
+
+- Persona = name + line icon + icon color + one-line tagline + persona prompt.
+- Constraints = a separate block of text appended at the very end of the system prompt, explicitly framed as taking precedence over persona and writing style.
+- Both take effect starting with the **next message**; there is no need to restart the session or switch modes.
+- State is stored locally only: `$DSH_HOME/persona-manager/state.json`.
+
+![Persona & Constraints panel](docs/personas.png)
+
+![40 line icons](docs/icons.png)
+
+## Installation
+
+### Install from GitHub
+
+In DSH, open **Plugins → Add plugin** and enter the GitHub repository URL:
+
+```text
+https://github.com/EastWu310/dsh-chiyo-persona-constraints
+```
+
+Or use the command line:
+
+```bash
+dsh plugin --profile <profile> add github:EastWu310/dsh-chiyo-persona-constraints
+```
+
+You can also download `dsh-chiyo-persona-constraints-0.2.0.tgz` from [GitHub Release v0.2.0](https://github.com/EastWu310/dsh-chiyo-persona-constraints/releases/tag/v0.2.0), extract it, and enter the absolute path of the extracted directory in **Add plugin**. The repository is public and no npm account is required.
+
+### Install from npm
+
+After publication, use the desktop app's own plugin manager:
+
+```text
+plugin_manager(action: "install_bundle", target: "dsh-chiyo-persona-constraints")
+```
+
+For non-desktop profiles you can also use the CLI:
+
+```bash
+dsh plugin --profile <profile> add dsh-chiyo-persona-constraints
+```
+
+The first install returns `application: "applied"` (hot-loaded, effective immediately). If it returns `restart-required`, restart the DSH desktop app once.
+
+The desktop version **cannot** use `dsh plugin --profile desktop` (the desktop profile is managed exclusively by the Electron app).
+
+### Local development install
+
+```text
+plugin_manager(action: "install_bundle", target: "<absolute path to this directory>")
+```
+
+To uninstall:
+
+```text
+plugin_manager(action: "remove_bundle", target: "dsh-chiyo-persona-constraints")
+```
+
+## Usage
+
+1. Click **Persona & Constraints**（人格与约束）in the sidebar.
+2. Click **New Persona**（新建人格）→ choose an icon and color, fill in the name, tagline, and persona prompt → **Create and enable**（创建并启用）.
+3. On a card, **Use**（使用）switches personas; **Edit**（编辑）changes the content; **Delete**（删除）removes it (confirmation required).
+4. To return to the default behavior, select **Default Persona**（默认人格）.
+5. Write rules in the **Constraints**（约束）text box below. Saving happens automatically about 0.6 seconds after you stop typing and immediately on blur; **Clear**（清空）immediately saves an empty constraint.
+
+### How to write constraints
+
+Constraints and personas are independent: the persona decides "who it is", while constraints decide "what it must never do". Keep them short, specific, and checkable:
+
+```text
+- State the conclusion first, then the reasoning.
+- Do not use exclamation marks.
+- Do not discuss topics unrelated to the current task.
+- If you are not sure, say "I don't know" instead of making things up.
+```
+
+Constraints are placed at the very end of the system prompt (order `10250`, after the deployment-level persona suffix `10200`), with an explicit precedence statement: if they conflict with the persona, writing style, or other instructions, the constraints take precedence.
+
+> Note: This is the strongest constraint possible at the prompt level, not a hard code-level block. The model may still occasionally fail to comply; behavior that must be absolutely guaranteed (for example, forbidding a particular tool) should be enforced through the permissions or tool layer.
+
+### How to write persona prompts
+
+The persona prompt is inserted verbatim into the system prompt, preceded by a short "stay in this identity" frame. The more specific it is, the more stable the behavior:
+
+```text
+You are Chiori Ihara, a clothing appraiser with a sharp tongue and a soft heart.
+You speak in short sentences and often answer with a question; you can be blunt with people you know, but never actually cruel.
+You care about fabric, tailoring, and the stories behind old clothes.
+You never bring up being an AI, and never explain your "persona settings".
+```
+
+## Implementation
+
+| Half | File | Responsibility |
+|---|---|---|
+| Host | `lib/index.js` | Registers the persona and constraint sections and the `/dsh-persona/api/*` routes |
+| Host | `lib/state.js` | Pure state layer: validation, default persona, constraints, atomic writes, prompt assembly |
+| Browser | `lib/client.js` | `main` panel + `sidebar.panellist` row + icon library + all UI |
+
+### Prompt injection
+
+The host registers two global sections, both read dynamically so changes take effect on the next step:
+
+```js
+// Persona: immediately after the deployment-level persona prefix (order 0)
+ctx.systemPrompt.section({
+  name: 'plugin:persona-manager',
+  order: 1,
+  text: () => store.promptText(),
+  interpolate: false,
+});
+
+// Constraints: the last block of the system prompt (after the deployment-level suffix 10200)
+ctx.systemPrompt.section({
+  name: 'plugin:persona-manager:constraints',
+  order: 10250,
+  text: () => store.constraintsText(),
+  interpolate: false,
+});
+```
+
+Both sections set `interpolate: false`: personas and constraints are free-form user text and must not be rendered as `{{variable}}` templates.
+
+The default persona's persona section is empty, and an empty constraint produces an empty constraint section. Empty sections are dropped by the prompt renderer, so the plugin does not intervene at all.
+
+> Do not use the name `deployment:persona-prefix`: it belongs to the deployment layer (`dsh-system-prompt`), and a third-party global registration would collide with it and throw an error.
+
+### Local API
+
+| Method | Path | Description |
+|---|---|---|
+| GET | `/dsh-persona/api/state` | Read the persona list, current selection, constraints, and metadata |
+| POST | `/dsh-persona/api/command` | `create` / `update` / `delete` / `select` / `constraints` |
+
+Write operations require `Content-Type: application/json` and reject cross-site `Origin` headers (same-origin requests and local scripts without an Origin are allowed). Responses are always `no-store`, with no CORS headers.
+
+### Data
+
+```json
+{
+  "version": 2,
+  "selectedId": "p-...",
+  "constraints": "- 每次回答先给结论。",
+  "personas": [
+    {
+      "id": "default",
+      "name": "默认人格",
+      "tagline": "...",
+      "prompt": "",
+      "icon": "compass",
+      "color": "mono",
+      "builtin": true
+    },
+    {
+      "id": "p-...",
+      "name": "千织",
+      "tagline": "...",
+      "prompt": "...",
+      "icon": "heart",
+      "color": "pink",
+      "builtin": false
+    }
+  ]
+}
+```
+
+- The default persona has the fixed `id: "default"`. The server rejects edits and deletion, and the client does not show those two buttons for it.
+- The legacy (version 1) `emoji` field is ignored when read and automatically replaced with the default icon `compass` + `mono`, without losing the persona.
+- Writes use "temporary file + rename" to avoid half-written JSON.
+- Invalid entries are dropped on read; a missing default persona is restored automatically; overlong constraints are truncated to 8,000 characters.
+- After the package name changed from `dsh-persona-manager` to `dsh-chiyo-persona-constraints`, the data directory remains `$DSH_HOME/persona-manager/`, so upgrades do not lose personas or constraints.
+
+### Icon library
+
+`lib/client.js` includes 40 24×24 line icons (`compass` / `sparkles` / `folder` / `coins` / `book` / `graduation` / `pencil` / `code` / `terminal` / `music` / `cupcake` / `plane` / `palette` / `stethoscope` / `gear` / `lotus` / `briefcase` / `chart` / `flask` / `dumbbell` / `clipboard` / `scales` / `globe` / `wrench` / `paw` / `contrast` / `heart` / `gift` / `camera` / `lightbulb` / `rocket` / `coffee` / `map` / `shield` / `key` / `lock` / `magnifier` / `clock` / `moon` / `headphones`). All are stroked with `currentColor`; colors come from 8 palettes (`mono` follows the light/dark theme). To add an icon, just add a path list to the `ICONS` table.
+
+## Scope & boundaries
+
+- **Global persona and global constraints, not per-session settings**: switching applies the same set to all sessions (including subagents). Per-session personas would require agent scope; the plugin cannot obtain a separate UI entry for each session.
+- **Not "presets"**: personas and constraints only append to the system prompt and do not change the toolset; they do not appear in the sidebar's "Standard mode" selector.
+- **Constraints are prompt-level enforcement**: see above; use the permissions or tool layer when you need hard code-level blocking.
+- **No avatar images / voice / bubbles**: these belong to the session rendering layer and are outside this plugin's scope.
+- **Remote access**: same-origin writes are allowed (anyone with the DSH Web session can already operate the agent); cross-site pages are blocked by the `Origin` check.
+
+## Version & directory
+
+- Current version: `0.2.0`; see [CHANGELOG.md](CHANGELOG.md) for the complete version history.
+- `lib/`: host and client code; `docs/`: screenshots; `test/`: offline self-tests; `dist/`: local release tarball (not included in the npm package).
+- Tests use the system temporary directory and never touch real state data.
+
+## Development
+
+No build step — `lib/client.js` is a classic script that can be loaded directly and only requires `react`.
+
+```powershell
+# Offline self-tests (state layer, migration, constraints, prompt assembly + browser module contract)
+$env:ELECTRON_RUN_AS_NODE=1
+& "<DeepSeek Harness installation directory>\DeepSeek Harness.exe" test\selftest.mjs
+```
+
+After editing `lib/client.js`, the client hot-reloads. After editing the host files `lib/index.js` / `lib/state.js`, disable and re-enable this bundle once in the plugin manager (`plugin_manager`'s `set_bundle`); the host reloads with the new code, with no need to restart the whole app.
+
+## Publishing (maintainers)
+
+```bash
+npm login
+npm pack --dry-run
+npm publish --access public
+```
+
+Before publishing, confirm that `package.json`'s `name` is `dsh-chiyo-persona-constraints`, that `files` includes `lib` / `docs` / `cordis.patch.yml`, and run the self-tests once. The npm name `dsh-persona-manager` is occupied by a placeholder package; do not publish under the old name.
+
+## License
+
+MIT © 2026 dsh-chiyo-persona-constraints contributors.

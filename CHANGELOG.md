@@ -96,3 +96,9 @@ npm 包名：`dsh-chiyo-persona-constraints`
 - 上传附件 `dsh-chiyo-persona-constraints-0.2.0.tgz`（含 README / docs / CHANGELOG / LICENSE / lib / cordis.patch.yml；不含 `.tools/`、`.git/`、`SESSION.md`，`test/` 保留在源码仓库）。
 - README 的 GitHub 安装说明补上 Release 链接；插件可通过 GitHub 仓库地址或 Release 附件安装，不需要 npm 账号。
 - 无运行时代码变更，版本仍为 `0.2.0`；npm 发布仍未执行。
+
+### 2026-12-22 — README 英文版（文档更新）
+
+- `README.md` 在完整中文原文下方追加完整英文版本（Installation / Usage / Implementation / Scope & boundaries / Version & directory / Development / Publishing / License），包含相同截图、代码示例与数据示例。
+- 中文版本保持原样；仅文档更新，无运行时代码变更，版本仍为 `0.2.0`。
+- 已发布的 GitHub Release v0.2.0 附件是发布时快照，保持原样、不重打；GitHub `main` 分支 README 已更新为双语版（若要让 Release 附件也包含英文版，需要后续发布新版本）。
