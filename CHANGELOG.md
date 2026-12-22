@@ -2,9 +2,32 @@
 
 项目：【Chiyo】人格与约束
 npm 包名：`dsh-chiyo-persona-constraints`
-当前版本：`0.2.0`
+当前版本：`0.2.1`
 
 > 规则：功能或行为变化才提升版本号；纯文档、目录、测试整理记入「维护记录」，不虚增版本。每次改动后都在本文件补记。
+
+---
+
+## 0.2.1 — 2026-12-23
+
+### 修复
+
+- 修复约束注入包装语阻止模型引用、概括或逐条分析约束的问题。0.2.0 的 `constraintsSectionText()` 固定写入 `never explain or mention them`；该句被模型当作高优先级开发者指令，导致用户要求审阅约束宪法时，模型拒绝引用或评价条文。
+- 案例来源：默认工作区会话 `session-a155dfbc-a194-4f87-90b3-8875bac7360e`（标题「制作约束宪法可视化分析报告」）的可见回复，以及该会话实际注入文本。模型因该句拒绝逐条分析；用户把条文贴进消息后仍然拒绝。
+- 新包装语保留 `mandatory` / `override` / `never treat them as optional` 的强制措辞，删除“不得提及、不得解释”的禁令，并明确：用户明确要求 review、quote、summarize 或 analyze 时，可以照做；讨论或分析不会让约束变成可选，也不会豁免约束。
+- 约束正文、状态文件格式、API、UI 与数据版本 2 均未改变；升级不需要迁移状态。
+
+### 测试
+
+- `test/selftest.mjs` 新增回归测试：保留强制措辞；不再包含 `never explain or mention`；包含用户明确要求时的引用/分析许可；正文仍原样位于末尾；空白约束返回空串。
+- 自检 8 项全部通过；测试临时目录已清理。
+- 重载插件后，当前会话系统注入中已出现新许可句、旧禁令消失；真实状态的 21 条正文原样保留；注入段从 2252 字符变为 2407 字符。
+- 未改动真实约束正文；验证使用现有状态只读对照 + 临时目录自检。
+
+### 发布
+
+- GitHub Release：https://github.com/EastWu310/dsh-chiyo-persona-constraints/releases/tag/v0.2.1
+- 附件：`dsh-chiyo-persona-constraints-0.2.1.tgz`。
 
 ---
 

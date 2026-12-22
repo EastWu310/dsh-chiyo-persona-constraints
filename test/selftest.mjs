@@ -111,6 +111,20 @@ await test('人格段与约束段的提示词拼装', () => {
   assert.match(constraints, /不要使用感叹号。/);
 });
 
+await test('约束段的强制措辞保留，但不再禁止引用或逐条分析', () => {
+  const body = '不要使用感叹号。';
+  const constraints = constraintsSectionText(body);
+  assert.match(constraints, /mandatory/i);
+  assert.match(constraints, /override/i);
+  assert.match(constraints, /never treat them as optional/i);
+  assert.doesNotMatch(constraints, /never explain or mention/i);
+  assert.doesNotMatch(constraints, /never explain|never mention/i);
+  assert.match(constraints, /user explicitly asks you to review, quote, summarize, or analyze/i);
+  assert.match(constraints, /does not make them optional or waive/i);
+  assert.ok(constraints.endsWith(`\n\n${body}`));
+  assert.equal(constraintsSectionText(' \n\t '), '');
+});
+
 await test('创建 / 选择 / 编辑 / 删除 / 约束都会落盘，并保护默认人格', () => {
   const file = path.join(tmpRoot, 'state.json');
   const store = new PersonaStore(file);

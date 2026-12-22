@@ -1,6 +1,6 @@
 {
   "name": "dsh-chiyo-persona-constraints",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "【Chiyo】人格与约束 —— 在 DSH 侧边栏新增「人格与约束」面板：新建、编辑、删除和切换助手人格（线性图标 + 颜色），并维护对所有后续发言生效的硬性约束。",
   "author": "Chiyo",
   "keywords": [

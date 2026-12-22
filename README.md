@@ -29,7 +29,7 @@ https://github.com/EastWu310/dsh-chiyo-persona-constraints
 dsh plugin --profile <profile> add github:EastWu310/dsh-chiyo-persona-constraints
 ```
 
-也可以下载 [GitHub Release v0.2.0](https://github.com/EastWu310/dsh-chiyo-persona-constraints/releases/tag/v0.2.0) 里的 `dsh-chiyo-persona-constraints-0.2.0.tgz`，解压后在「添加插件」里填解压后的本地目录绝对路径。仓库是公开的，不需要 npm 账号。
+也可以下载 [GitHub Release v0.2.1](https://github.com/EastWu310/dsh-chiyo-persona-constraints/releases/tag/v0.2.1) 里的 `dsh-chiyo-persona-constraints-0.2.1.tgz`，解压后在「添加插件」里填解压后的本地目录绝对路径。仓库是公开的，不需要 npm 账号。
 
 ### 从 npm 安装
 
@@ -81,6 +81,8 @@ plugin_manager(action: "remove_bundle", target: "dsh-chiyo-persona-constraints")
 ```
 
 约束排在系统提示词的最末尾（order `10250`，在部署级 persona 后缀 `10200` 之后），并带有明确的优先级说明：与人格、文风或其它指令冲突时，以约束为准。
+
+注入时允许模型在用户明确要求下讨论这些约束：可以引用、总结或逐条分析；这种讨论不会使约束失效，也不会豁免约束。
 
 > 说明：这是提示词层面能做到的最强约束，不是代码层的硬拦截。模型仍可能偶发不遵守；需要绝对保证的行为（例如禁止调用某个工具）应通过权限或工具层限制实现。
 
@@ -190,7 +192,7 @@ ctx.systemPrompt.section({
 
 ## 版本与目录
 
-- 当前版本：`0.2.0`；完整历次改动见 [CHANGELOG.md](CHANGELOG.md)。
+- 当前版本：`0.2.1`；完整历次改动见 [CHANGELOG.md](CHANGELOG.md)。
 - `lib/`：宿主与客户端代码；`docs/`：截图；`test/`：离线自检；`dist/`：本地发布 tarball（不进入 npm 包）。
 - 测试使用系统临时目录，不触碰真实状态数据。
 
@@ -255,7 +257,7 @@ Or use the command line:
 dsh plugin --profile <profile> add github:EastWu310/dsh-chiyo-persona-constraints
 ```
 
-You can also download `dsh-chiyo-persona-constraints-0.2.0.tgz` from [GitHub Release v0.2.0](https://github.com/EastWu310/dsh-chiyo-persona-constraints/releases/tag/v0.2.0), extract it, and enter the absolute path of the extracted directory in **Add plugin**. The repository is public and no npm account is required.
+You can also download `dsh-chiyo-persona-constraints-0.2.1.tgz` from [GitHub Release v0.2.1](https://github.com/EastWu310/dsh-chiyo-persona-constraints/releases/tag/v0.2.1), extract it, and enter the absolute path of the extracted directory in **Add plugin**. The repository is public and no npm account is required.
 
 ### Install from npm
 
@@ -307,6 +309,8 @@ Constraints and personas are independent: the persona decides "who it is", while
 ```
 
 Constraints are placed at the very end of the system prompt (order `10250`, after the deployment-level persona suffix `10200`), with an explicit precedence statement: if they conflict with the persona, writing style, or other instructions, the constraints take precedence.
+
+The injection allows meta-discussion: when the user explicitly asks, the model may review, quote, summarize, or analyze the constraints; doing so does not waive them.
 
 > Note: This is the strongest constraint possible at the prompt level, not a hard code-level block. The model may still occasionally fail to comply; behavior that must be absolutely guaranteed (for example, forbidding a particular tool) should be enforced through the permissions or tool layer.
 
@@ -416,7 +420,7 @@ Write operations require `Content-Type: application/json` and reject cross-site 
 
 ## Version & directory
 
-- Current version: `0.2.0`; see [CHANGELOG.md](CHANGELOG.md) for the complete version history.
+- Current version: `0.2.1`; see [CHANGELOG.md](CHANGELOG.md) for the complete version history.
 - `lib/`: host and client code; `docs/`: screenshots; `test/`: offline self-tests; `dist/`: local release tarball (not included in the npm package).
 - Tests use the system temporary directory and never touch real state data.
 
